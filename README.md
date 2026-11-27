@@ -7,7 +7,7 @@ TOS 应用仓库说明：Papermerge 的容器化部署与应用中心打包准�
 Papermerge 是一个可在自有 NAS 上运行的容器应用。
 
 - 上游项目：https://papermerge.com
-- Docker 镜像：linuxserver/papermerge:2.1.5
+- Docker 镜像：papermerge/papermerge:3.5.3（官方镜像）
 - 项目仓库：https://github.com/waskevin/tnas-app-papermerge
 
 ## 双架构支持
@@ -17,12 +17,12 @@ Papermerge 是一个可在自有 NAS 上运行的容器应用。
 - linux/amd64（x86_64）
 - linux/arm64（aarch64）
 
-镜像版本固定为 2.1.5，不使用 latest。发布前应分别在 amd64 与 arm64 节点完成镜像拉取和启动检查。
+镜像版本固定为 3.5.3，不使用 latest。发布前应分别在 amd64 与 arm64 节点完成镜像拉取和启动检查。
 
 ## Docker 运行示例
 
 ```bash
-docker run -d --name papermerge --restart unless-stopped -e TZ=Asia/Shanghai linuxserver/papermerge:2.1.5
+docker run -d --name papermerge --restart unless-stopped -p 8000:80 -e TZ=Asia/Shanghai papermerge/papermerge:3.5.3
 ```
 
 如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
@@ -44,7 +44,7 @@ docker run -d --name papermerge --restart unless-stopped -e TZ=Asia/Shanghai lin
 ## 相关链接
 
 - 上游：https://papermerge.com
-- 镜像：https://hub.docker.com/r/linuxserver/papermerge
+- 镜像：https://hub.docker.com/r/papermerge/papermerge
 
 
 ## 仓库文件

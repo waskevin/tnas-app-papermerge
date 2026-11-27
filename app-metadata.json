@@ -1,8 +1,8 @@
 {
   "name": "Papermerge",
   "source": "https://papermerge.com",
-  "docker_image": "linuxserver/papermerge:2.1.5",
-  "version": "2.1.5",
+  "docker_image": "papermerge/papermerge:3.5.3",
+  "version": "3.5.3",
   "repository": "https://github.com/waskevin/tnas-app-papermerge",
   "architectures": [
     "linux/amd64",

@@ -1,6 +1,21 @@
 services:
   papermerge:
-    image: linuxserver/papermerge:2.1.5
+    image: papermerge/papermerge:3.5.3
     restart: unless-stopped
+    ports:
+      - "8000:80"
     environment:
       TZ: Asia/Shanghai
+      PAPERMERGE__SECURITY__SECRET_KEY: change-me-before-deployment
+      PAPERMERGE__AUTH__USERNAME: admin
+      PAPERMERGE__AUTH__PASSWORD: change-me-before-deployment
+      PAPERMERGE__DATABASE__URL: postgresql://papermerge:change-me@db:5432/papermerge
+    depends_on:
+      - db
+  db:
+    image: postgres:16.1
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: papermerge
+      POSTGRES_USER: papermerge
+      POSTGRES_PASSWORD: change-me-before-deployment
