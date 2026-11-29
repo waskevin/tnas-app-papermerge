@@ -10,6 +10,9 @@ services:
       PAPERMERGE__AUTH__USERNAME: admin
       PAPERMERGE__AUTH__PASSWORD: change-me-before-deployment
       PAPERMERGE__DATABASE__URL: postgresql://papermerge:change-me@db:5432/papermerge
+      PAPERMERGE__MAIN__MEDIA_ROOT: /var/media/pmg
+    volumes:
+      - ./media-root:/var/media/pmg
     depends_on:
       - db
   db:
@@ -19,3 +22,5 @@ services:
       POSTGRES_DB: papermerge
       POSTGRES_USER: papermerge
       POSTGRES_PASSWORD: change-me-before-deployment
+    volumes:
+      - ./postgres-data:/var/lib/postgresql/data

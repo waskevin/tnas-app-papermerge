@@ -4,7 +4,7 @@ TOS 应用仓库说明：Papermerge 的容器化部署与应用中心打包准�
 
 ## 应用简介
 
-Papermerge 是一个可在自有 NAS 上运行的容器应用。
+Papermerge DMS 是自托管文档管理系统，提供文档上传、目录/元数据管理、检索和文档处理能力；正式部署使用 Papermerge Web 容器和 PostgreSQL 数据库。
 
 - 上游项目：https://papermerge.com
 - Docker 镜像：papermerge/papermerge:3.5.3（官方镜像）
@@ -25,7 +25,7 @@ Papermerge 是一个可在自有 NAS 上运行的容器应用。
 docker run -d --name papermerge --restart unless-stopped -p 8000:80 -e TZ=Asia/Shanghai papermerge/papermerge:3.5.3
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+官方 Compose 文档要求将媒体目录映射到 `/var/media/pmg` 并设置 `PAPERMERGE__MAIN__MEDIA_ROOT`；本仓库同时持久化 `./media-root` 和 PostgreSQL `./postgres-data`，Web 端口为容器 80。部署时请替换示例密码和密钥。
 
 ## 配置与数据
 
